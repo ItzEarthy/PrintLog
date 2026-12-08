@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats - PrintLog</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Print<span>Log</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="filament.html">Filament</a>
+      <a href="prints.html">Print Log</a>
+      <a href="stats.html">Stats</a>
+    </nav>
+    <button id="themeToggle" class="small">Dark mode</button>
+  </header>
+
+  <main>
+    <h1>Stats</h1>
+    <p class="intro">A summary of all your prints and filament.</p>
+
+    <!-- Numbers are filled in by stats.js -->
+    <div class="stat-boxes">
+      <div class="box">
+        <div class="small-text">Total prints</div>
+        <div class="stat-number" id="totalPrints">0</div>
+      </div>
+      <div class="box">
+        <div class="small-text">Success rate</div>
+        <div class="stat-number" id="successRate">-</div>
+      </div>
+      <div class="box">
+        <div class="small-text">Filament used</div>
+        <div class="stat-number" id="gramsUsed">0 g</div>
+      </div>
+      <div class="box">
+        <div class="small-text">Filament left</div>
+        <div class="stat-number" id="onHand">0 g</div>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <div class="box">
+        <h2>Prints by status</h2>
+        <ul id="statusList"></ul>
+      </div>
+
+      <div class="box">
+        <h2>Filament used by material</h2>
+        <div id="chart"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Low filament</h2>
+      <ul id="lowList"></ul>
+    </div>
+  </main>
+
+  <footer>PrintLog - CS381 Project - Tyler Koney</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/stats.js"></script>
+</body>
+</html>

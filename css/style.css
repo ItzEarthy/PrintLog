@@ -1,0 +1,371 @@
+/* PrintLog styles - used by all 4 pages */
+
+/* Colors are saved in variables so dark mode can just change them */
+:root {
+  --bg: #f4f6fa;
+  --box: #ffffff;
+  --box2: #eef1f6;
+  --text: #1d2433;
+  --gray: #5f6b80;
+  --border: #d9dee8;
+  --orange: #ff7a1a;
+  --green: #1f9d55;
+  --yellow: #d97706;
+  --red: #d64545;
+  --blue: #2f6fdb;
+}
+
+/* Dark mode colors */
+[data-theme="dark"] {
+  --bg: #12151c;
+  --box: #1b202b;
+  --box2: #242a37;
+  --text: #e6e9f0;
+  --gray: #9aa4b8;
+  --border: #323a4a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--orange);
+}
+
+/* ----- Header and nav bar ----- */
+header {
+  background: #1d2433;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.main-nav a {
+  color: #cfd6e4;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.main-nav a:hover {
+  color: white;
+}
+
+.main-nav a.active {
+  background: var(--orange);
+  color: white;
+}
+
+#themeToggle {
+  margin-left: auto;
+}
+
+/* ----- Page layout ----- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.intro {
+  color: var(--gray);
+}
+
+/* form on the left, content on the right */
+.two-columns {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* stack the columns on small screens */
+@media (max-width: 800px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+  .stat-boxes,
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.box {
+  background: var(--box);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.box h2 {
+  margin-top: 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--gray);
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ----- Forms ----- */
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--box);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+input[type="color"] {
+  height: 40px;
+  padding: 2px;
+}
+
+.bad-input {
+  border-color: var(--red);
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  background: var(--box2);
+  color: var(--text);
+}
+
+button.main-button {
+  background: var(--orange);
+  color: white;
+}
+
+button.delete-button {
+  background: var(--red);
+  color: white;
+}
+
+button.small {
+  margin-top: 0;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+/* Error / success messages (hidden until needed) */
+.message {
+  display: none;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.message.error {
+  background: #fde8e8;
+  color: var(--red);
+}
+
+.message.success {
+  background: #e3f6ea;
+  color: var(--green);
+}
+
+.message ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* ----- Spool cards ----- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 15px;
+}
+
+.spool-card {
+  background: var(--box);
+  border: 1px solid var(--border);
+  border-top: 6px solid gray; /* color is set by JavaScript */
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.spool-card h3 {
+  margin: 0;
+}
+
+.spool-card.low {
+  border-color: var(--yellow);
+}
+
+.small-text {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.bar {
+  height: 12px;
+  background: var(--box2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--green);
+}
+
+.warning {
+  color: var(--yellow);
+  font-weight: bold;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 4px;
+  border: 1px solid var(--border);
+}
+
+/* Status labels */
+.status {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.Planned { background: #dde8fb; color: var(--blue); }
+.Printing { background: #fbecd6; color: var(--yellow); }
+.Done { background: #d9f2e3; color: var(--green); }
+.Failed { background: #fadada; color: var(--red); }
+
+.empty {
+  color: var(--gray);
+  text-align: center;
+  padding: 20px;
+}
+
+/* ----- Print queue ----- */
+#queue {
+  list-style: none;
+  padding: 0;
+}
+
+#queue li {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--box2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: grab;
+}
+
+/* ----- Print table ----- */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.filters label {
+  margin-top: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+/* ----- Stats page ----- */
+.stat-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 60px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.chart-bar {
+  height: 20px;
+  width: 0;
+  background: var(--orange);
+  border-radius: 5px;
+}
+
+/* ----- Home page ----- */
+.hero {
+  background: #1d2433;
+  color: white;
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #d3d9e6;
+}

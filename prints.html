@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Log - PrintLog</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Print<span>Log</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="filament.html">Filament</a>
+      <a href="prints.html">Print Log</a>
+      <a href="stats.html">Stats</a>
+    </nav>
+    <button id="themeToggle" class="small">Dark mode</button>
+  </header>
+
+  <main>
+    <h1>Print Log</h1>
+    <p class="intro">Log your prints. When a print is marked <b>Done</b> its grams are taken off the spool.</p>
+
+    <div class="two-columns">
+      <div>
+        <!-- Form for logging or editing a print -->
+        <div class="box">
+          <h2 id="formTitle">Log a print</h2>
+          <div id="message" class="message"></div>
+
+          <form id="printForm" novalidate>
+            <label for="model">Model name</label>
+            <input type="text" id="model" placeholder="Example: Benchy">
+
+            <label for="spool">Spool</label>
+            <select id="spool"></select>
+
+            <label for="grams">Grams used</label>
+            <input type="number" id="grams" min="1" placeholder="25">
+
+            <label for="status">Status</label>
+            <select id="status"></select>
+
+            <label for="date">Date</label>
+            <input type="date" id="date">
+
+            <button type="submit" id="saveButton" class="main-button">Log print</button>
+            <button type="button" id="cancelButton" style="display:none">Cancel</button>
+          </form>
+        </div>
+
+        <!-- Print queue (drag to reorder) -->
+        <div class="box">
+          <h2>Print queue</h2>
+          <p class="small-text">Planned and printing jobs. Drag them to change the order.</p>
+          <ul id="queue"></ul>
+        </div>
+      </div>
+
+      <!-- Print history -->
+      <div class="box">
+        <h2>Print history</h2>
+
+        <div class="filters">
+          <div>
+            <label for="search">Search</label>
+            <input type="text" id="search" placeholder="Model name...">
+          </div>
+          <div>
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus"></select>
+          </div>
+          <div>
+            <label for="filterMaterial">Material</label>
+            <select id="filterMaterial"></select>
+          </div>
+          <div>
+            <label for="sortBy">Sort by</label>
+            <select id="sortBy">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="most">Most grams</option>
+              <option value="least">Least grams</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="count" class="small-text"></p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Model</th>
+              <th>Spool</th>
+              <th>Grams</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="printTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>PrintLog - CS381 Project - Tyler Koney</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/prints.js"></script>
+</body>
+</html>

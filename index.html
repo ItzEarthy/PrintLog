@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - PrintLog</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Print<span>Log</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="filament.html">Filament</a>
+      <a href="prints.html">Print Log</a>
+      <a href="stats.html">Stats</a>
+    </nav>
+    <button id="themeToggle" class="small">Dark mode</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>PrintLog</h1>
+      <p>A simple tracker for 3D printing. Keep track of your filament spools and your prints so you know
+        how much filament you have left before starting a print.</p>
+    </div>
+
+    <div class="box">
+      <h2>Try it out</h2>
+      <p>Everything is saved in your browser. Click the button below to load some example data, or clear it to start over.</p>
+      <div id="message" class="message"></div>
+      <button id="loadSample" class="main-button">Load sample data</button>
+      <button id="clearData" class="delete-button">Clear all data</button>
+      <p id="savedCount" class="small-text"></p>
+    </div>
+
+    <!-- Readme part 1 -->
+    <div class="box">
+      <h2>Readme Part 1: Design and Implementation</h2>
+
+      <p>I made PrintLog for people with a 3D printer who lose track of how much filament is left on their spools.
+        The site has four pages that all share the same nav bar and CSS file. The <a href="index.html">Home</a> page
+        is this readme. The <a href="filament.html">Filament</a> page is where you add your spools. The
+        <a href="prints.html">Print Log</a> page is where you log prints, and the <a href="stats.html">Stats</a>
+        page shows totals and a chart. I used a CSS grid so the form is on the left and the content is on the right,
+        and it stacks on small screens.</p>
+
+      <p>The spools and prints are saved as arrays of objects in localStorage, so they are still there after you
+        refresh. Instead of saving how much filament is left, I calculate it with a loop by taking the starting
+        weight and subtracting every print marked Done. This way, if you edit or delete a print, the spool weight
+        fixes itself. The forms are checked with JavaScript before saving (no empty fields, positive numbers,
+        no duplicate spool names, and you can't use more filament than the spool has). The print history can be
+        searched, filtered by status and material, and sorted by date or grams.</p>
+
+      <p>I used jQuery for events and animations. New spool cards fade in, deleted items fade out, the progress
+        bars and chart bars grow when the page loads, and messages slide down. From jQuery UI I used the
+        Dialog widget to ask before deleting something, and Sortable so you can drag prints in the queue to
+        reorder them. There is also a dark mode button that remembers your choice.</p>
+    </div>
+
+    <!-- Readme part 2 -->
+    <div class="box">
+      <h2>Readme Part 2: What It Can Do</h2>
+      <ul>
+        <li>Add spools with a name, material, color and starting weight</li>
+        <li>Show each spool as a card with a progress bar of how much is left</li>
+        <li>Warn you when a spool has less than 100 g left</li>
+        <li>Log prints with a model name, spool, grams used, status and date</li>
+        <li>Subtract the grams from the spool when a print is Done</li>
+        <li>Edit or delete any spool or print (with a confirm popup)</li>
+        <li>Check the forms for mistakes and show error messages</li>
+        <li>Drag and drop to reorder the print queue</li>
+        <li>Search, filter and sort the print history</li>
+        <li>Show stats like total prints, success rate and filament used by material</li>
+        <li>Save everything in localStorage</li>
+        <li>Dark mode</li>
+      </ul>
+    </div>
+
+    <!-- Technologies -->
+    <div class="box">
+      <h2>Technologies Used</h2>
+      <ul>
+        <li><b>HTML and CSS</b> - page layout, flexbox and grid</li>
+        <li><b>JavaScript</b> - variables, arrays, objects, loops, if statements, functions and events</li>
+        <li><b>DOM API</b> - adding the cards, table rows and chart to the page</li>
+        <li><b>Web Storage API</b> - saving data with localStorage</li>
+        <li><b>jQuery</b> - events, fade, slide and animate</li>
+        <li><b>jQuery UI</b> - Dialog and Sortable widgets</li>
+      </ul>
+      <p class="small-text">To run it, just open index.html in a browser (needs internet to load jQuery).</p>
+    </div>
+  </main>
+
+  <footer>PrintLog - CS381 Project - Tyler Koney</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

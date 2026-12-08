@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filament - PrintLog</title>
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">Print<span>Log</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="filament.html">Filament</a>
+      <a href="prints.html">Print Log</a>
+      <a href="stats.html">Stats</a>
+    </nav>
+    <button id="themeToggle" class="small">Dark mode</button>
+  </header>
+
+  <main>
+    <h1>Filament Spools</h1>
+    <p class="intro">Add the spools you own. The weight goes down when you finish a print.</p>
+
+    <div class="two-columns">
+      <!-- Form for adding or editing a spool -->
+      <div class="box">
+        <h2 id="formTitle">Add a spool</h2>
+        <div id="message" class="message"></div>
+
+        <form id="spoolForm" novalidate>
+          <label for="name">Spool name</label>
+          <input type="text" id="name" placeholder="Example: Black PLA">
+
+          <label for="material">Material</label>
+          <select id="material"></select>
+
+          <label for="colorName">Color</label>
+          <input type="text" id="colorName" placeholder="Example: Black">
+
+          <label for="color">Color swatch</label>
+          <input type="color" id="color" value="#ff7a1a">
+
+          <label for="weight">Starting weight (grams)</label>
+          <input type="number" id="weight" min="1" placeholder="1000">
+
+          <button type="submit" id="saveButton" class="main-button">Add spool</button>
+          <button type="button" id="cancelButton" style="display:none">Cancel</button>
+        </form>
+      </div>
+
+      <!-- The spool cards get added here by filament.js -->
+      <div id="spoolList" class="cards"></div>
+    </div>
+  </main>
+
+  <footer>PrintLog - CS381 Project - Tyler Koney</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/filament.js"></script>
+</body>
+</html>
